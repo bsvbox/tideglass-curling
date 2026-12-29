@@ -393,7 +393,7 @@ function finishEnd() {
   if (G.end >= G.endsTotal && !tied) return finishMatch();
   if (G.end >= G.endsTotal && tied) G.endsTotal++;   // extra end
   G.screen = 'end';
-  say(G.lastResult + (G.end >= G.endsTotal - 0 && tied ? ' Extra end to decide it.' : ''));
+  say(G.lastResult + (tied && G.end >= G.endsTotal - 1 ? ' Extra end to decide it.' : ''));
   playTone(sc.team === 0 ? 523 : 262, 0.35, 'triangle', 0.06);
 }
 function finishMatch() {
@@ -994,7 +994,7 @@ function update(dt) {
       G.brush.push({ x: s.x + fx * 34 + fy * 22, y: s.y + fy * 34 - fx * 22, angle: Math.atan2(fy, fx), life: 0.55, sway: -sway });
     }
   } else {
-    G.stamina = Math.min(1, G.stamina + dt * 0.1);
+    G.stamina = Math.min(1, G.stamina + dt * 0.16); // breathers between sweeps matter
   }
   // fixed-step physics so collisions never tunnel at low frame rates
   let stillMoving = true;
