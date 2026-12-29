@@ -693,10 +693,6 @@ function drawSidePanel() {
     if (G.screen === 'end') button('next-end', x + 16, 540, w - 32, 50, `START END ${G.end + 1}`, 'Enter', true);
     if (G.screen === 'over') button('menu', x + 16, 540, w - 32, 50, 'BACK TO HARBORS', 'Enter', true);
   }
-  // the end's challenge card, always visible under the board header area
-  if (G.card && (G.screen === 'aim' || G.screen === 'sliding' || G.screen === 'ai')) {
-    rr(x + 16, 104 + 512 - 0, 0, 0, 0); // no-op keep layout honest
-  }
 }
 function wrapText(str, x, y, maxW, size, color) {
   ctx.font = `600 ${size}px system-ui, sans-serif`;
@@ -827,7 +823,6 @@ function drawAlmanac() {
   }
   text('Each end deals one card: make its call for bonus style and campaign stars.',
     640, 578, 14.5, '#c8e2ee', 'center', 600);
-  button('menu', 540, 596 - 8, 200, 0.1, '', null); buttons.pop();
   button('back-menu', 540, 590, 200, 34, 'BACK', null, true);
 }
 function drawHelp() {
